@@ -10,6 +10,7 @@ import {
   Edit3,
   Globe,
   Layers,
+  Palette,
   Plus,
   Server,
   Smartphone,
@@ -31,6 +32,7 @@ const CATEGORY_ICONS: Record<SkillCategory, React.ComponentType<{ className?: st
   'Mobile Development': Smartphone,
   Databases: Database,
   'Development Tools': Wrench,
+  'Creative Design': Palette,
 };
 
 export const SkillsPage: React.FC = () => {
@@ -100,7 +102,7 @@ export const SkillsPage: React.FC = () => {
   return (
     <PageShell
       title="Skills Galaxy"
-      description="Explore technical capabilities across AI, Machine Learning, Agentic AI, Software Development, Mobile Applications, Databases, and Development Tools."
+      description="Explore technical capabilities across AI, Machine Learning, Agentic AI, Software Development, Mobile Applications, Databases, Development Tools, and Creative Design."
     >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -166,7 +168,7 @@ export const SkillsPage: React.FC = () => {
         </button>
 
         {SKILL_CATEGORIES.map((cat) => {
-          const Icon = CATEGORY_ICONS[cat];
+          const Icon = CATEGORY_ICONS[cat] || Cpu;
           const count = data.skills.filter((s) => s.category === cat).length;
           const active = selectedCategory === cat;
 
