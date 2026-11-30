@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
@@ -14,7 +15,7 @@ import { THEME_LIST } from '../../utils/themes';
 import { AnimeAvatarRenderer } from '../avatar/AnimeAvatarRenderer';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Universe' },
+  { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/skills', label: 'Skills' },
   { to: '/projects', label: 'Projects' },
@@ -42,6 +43,7 @@ export const Navbar: React.FC = () => {
         setThemeMenuOpen(false);
       }
     };
+
     document.addEventListener('mousedown', handleOutside);
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
@@ -52,14 +54,19 @@ export const Navbar: React.FC = () => {
         aria-label="Primary Navigation"
         className="holo-panel mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-2.5 sm:px-6"
       >
-        {/* Brand Identity + Live Profile Avatar Mini-Frame */}
+        {/* Brand Identity + Live Profile Avatar */}
         <Link to="/" className="group flex items-center gap-3 focus:outline-none">
           <div className="relative h-10 w-10 overflow-hidden rounded-xl border border-lavender/45 bg-space shadow-sm transition-transform duration-200 group-hover:scale-105">
-            <AnimeAvatarRenderer config={data.avatar} showFrame={false} className="h-full w-full" />
+            <AnimeAvatarRenderer
+              config={data.avatar}
+              showFrame={false}
+              className="h-full w-full"
+            />
           </div>
+
           <div>
             <div className="flex items-center gap-1.5 font-display text-base font-bold tracking-wider text-stardust">
-              <span>NEBULA</span>
+              <span>SAIBA</span>
               <span className="inline-block h-2 w-2 rounded-full bg-lavender animate-pulse" />
             </div>
             <p className="hidden font-mono text-[10px] uppercase tracking-widest text-muted sm:block">
@@ -68,7 +75,7 @@ export const Navbar: React.FC = () => {
           </div>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (
             <NavLink
@@ -88,7 +95,7 @@ export const Navbar: React.FC = () => {
           ))}
         </div>
 
-        {/* Right Controls: Theme Switcher, Motion Toggle, Owner CMS, Mobile Menu */}
+        {/* Theme, Motion, Dashboard & Mobile Controls */}
         <div className="flex items-center gap-2">
           {/* Theme Switcher */}
           <div className="relative" ref={dropdownRef}>
@@ -110,10 +117,12 @@ export const Navbar: React.FC = () => {
                 className="holo-panel absolute right-0 mt-2 w-64 rounded-2xl p-2 shadow-2xl"
               >
                 <div className="px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-muted">
-                  Visual Universe Theme
+                  SAIBA Visual Theme
                 </div>
+
                 {THEME_LIST.map((item) => {
                   const active = item.id === theme;
+
                   return (
                     <button
                       key={item.id}
@@ -130,9 +139,14 @@ export const Navbar: React.FC = () => {
                       }`}
                     >
                       <div>
-                        <div className="text-xs font-semibold text-stardust">{item.name}</div>
-                        <div className="text-[11px] text-muted">{item.subtitle}</div>
+                        <div className="text-xs font-semibold text-stardust">
+                          {item.name}
+                        </div>
+                        <div className="text-[11px] text-muted">
+                          {item.subtitle}
+                        </div>
                       </div>
+
                       <div className="flex items-center gap-1">
                         {item.swatches.slice(0, 3).map((hex, idx) => (
                           <span
@@ -154,17 +168,25 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setReducedMotion(!reducedMotion)}
             aria-pressed={reducedMotion}
-            title={reducedMotion ? 'Reduced motion enabled (Click for full 3D motion)' : 'Enable reduced motion'}
+            title={
+              reducedMotion
+                ? 'Reduced motion enabled (Click for full 3D motion)'
+                : 'Enable reduced motion'
+            }
             className={`rounded-xl border px-2.5 py-2 text-xs transition ${
               reducedMotion
                 ? 'border-cosmic/60 bg-cosmic/15 text-stardust'
                 : 'border-borderglow/30 bg-surface/60 text-muted hover:border-lavender/50 hover:text-stardust'
             }`}
           >
-            {reducedMotion ? <VolumeX className="h-4 w-4" /> : <Sparkles className="h-4 w-4 text-lavender" />}
+            {reducedMotion ? (
+              <VolumeX className="h-4 w-4" />
+            ) : (
+              <Sparkles className="h-4 w-4 text-lavender" />
+            )}
           </button>
 
-          {/* Owner Customization Dashboard Link */}
+          {/* Owner Customization Dashboard */}
           <NavLink
             to="/dashboard"
             title="Customization Dashboard (Owner CMS)"
@@ -180,7 +202,7 @@ export const Navbar: React.FC = () => {
             <span>Customize</span>
           </NavLink>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
@@ -188,12 +210,16 @@ export const Navbar: React.FC = () => {
             aria-label="Toggle navigation menu"
             className="rounded-xl border border-borderglow/30 bg-surface/60 p-2 text-stardust xl:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </nav>
 
-      {/* Mobile & Tablet Accessible Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer */}
       {mobileOpen && (
         <div className="holo-panel mx-auto mt-2 max-w-7xl rounded-2xl p-4 xl:hidden">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -214,6 +240,7 @@ export const Navbar: React.FC = () => {
                 <span>{link.label}</span>
               </NavLink>
             ))}
+
             <NavLink
               to="/dashboard"
               className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-lavender/40 bg-lavender/15 px-3.5 py-2.5 text-sm font-medium text-stardust sm:col-span-4"
