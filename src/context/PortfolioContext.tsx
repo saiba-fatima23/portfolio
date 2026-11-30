@@ -115,17 +115,17 @@ function normalizePortfolioData(
         )
       : DEFAULT_PORTFOLIO_DATA.skills,
 
+    // Keep all genuine projects, including cybersecurity-related projects.
     projects: Array.isArray(incoming.projects)
       ? incoming.projects.filter(
-          (project) =>
-            (project.category as string) !== 'Cybersecurity' &&
-            project.isSamplePlaceholder !== true
+          (project) => project.isSamplePlaceholder !== true
         )
       : DEFAULT_PORTFOLIO_DATA.projects,
 
     certificates: Array.isArray(incoming.certificates)
       ? incoming.certificates.filter(
-          (certificate) => certificate.domain !== 'Cybersecurity'
+          (certificate) =>
+            (certificate.domain as string) !== 'Cybersecurity'
         )
       : DEFAULT_PORTFOLIO_DATA.certificates,
 
