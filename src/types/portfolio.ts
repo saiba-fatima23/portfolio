@@ -115,7 +115,7 @@ export interface ProjectItem {
   githubUrl: string;
   liveDemoUrl: string;
   year: string;
-  status: 'Completed' | 'Open Source' | 'Research Prototype';
+  status: 'Completed' | 'Deployed' | 'Open Source' | 'Research Prototype';
   isSamplePlaceholder?: boolean;
 }
 
