@@ -35,6 +35,7 @@ const CATEGORY_ICONS: Record<SkillCategory, React.ComponentType<{ className?: st
 
 export const SkillsPage: React.FC = () => {
   const { data, upsertSkill, deleteSkill, reducedMotion } = usePortfolio();
+
   const [selectedCategory, setSelectedCategory] = useState<'All' | SkillCategory>('All');
   const [editMode, setEditMode] = useState(false);
   const [editingSkill, setEditingSkill] = useState<SkillItem | null>(null);
@@ -67,6 +68,7 @@ export const SkillsPage: React.FC = () => {
         summary: '',
         ecosystem: [],
       });
+
       setName('');
       setCategory(selectedCategory === 'All' ? 'Artificial Intelligence' : selectedCategory);
       setContextBadge('Production & Research');
@@ -77,7 +79,9 @@ export const SkillsPage: React.FC = () => {
 
   const handleSaveSkill = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!editingSkill || !name.trim()) return;
+
     await upsertSkill({
       id: editingSkill.id,
       name: name.trim(),
@@ -89,6 +93,7 @@ export const SkillsPage: React.FC = () => {
         .map((s) => s.trim())
         .filter(Boolean),
     });
+
     setEditingSkill(null);
   };
 
@@ -102,12 +107,14 @@ export const SkillsPage: React.FC = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-lavender">
             ORB-02 // VORTEX TECHNOLOGY GALAXY
           </span>
+
           <h1 className="mt-2 font-display text-4xl font-bold text-stardust sm:text-5xl">
             Capabilities &amp; Technical Ecosystem
           </h1>
+
           <p className="mt-3 max-w-2xl text-base text-muted">
-            Organized by engineering discipline, real-world architecture context, and applied toolchains — without
-            arbitrary percentage gauges.
+            Organized by engineering discipline, real-world architecture context, and applied
+            toolchains — without arbitrary percentage gauges.
           </p>
         </div>
 
@@ -162,6 +169,7 @@ export const SkillsPage: React.FC = () => {
           const Icon = CATEGORY_ICONS[cat];
           const count = data.skills.filter((s) => s.category === cat).length;
           const active = selectedCategory === cat;
+
           return (
             <button
               key={cat}
@@ -177,7 +185,9 @@ export const SkillsPage: React.FC = () => {
             >
               <Icon className="h-3.5 w-3.5" />
               <span>{cat}</span>
-              <span className="rounded-full bg-black/20 px-1.5 py-0.2 font-mono text-[10px]">{count}</span>
+              <span className="rounded-full bg-black/20 px-1.5 py-0.2 font-mono text-[10px]">
+                {count}
+              </span>
             </button>
           );
         })}
@@ -186,6 +196,7 @@ export const SkillsPage: React.FC = () => {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredSkills.map((skill, idx) => {
           const Icon = CATEGORY_ICONS[skill.category] || Cpu;
+
           return (
             <motion.article
               key={skill.id}
@@ -201,6 +212,7 @@ export const SkillsPage: React.FC = () => {
                   <div className="inline-flex rounded-xl border border-lavender/35 bg-lavender/15 p-2.5 text-lavender shadow-[0_0_20px_rgba(var(--color-accent-primary),0.22)]">
                     <Icon className="h-5 w-5" />
                   </div>
+
                   <span className="rounded-full border border-cosmic/30 bg-cosmic/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cosmic">
                     {skill.contextBadge}
                   </span>
@@ -209,7 +221,11 @@ export const SkillsPage: React.FC = () => {
                 <div className="mt-4 font-mono text-[11px] uppercase tracking-wider text-lavender">
                   {skill.category}
                 </div>
-                <h2 className="mt-1 font-display text-lg font-bold text-stardust">{skill.name}</h2>
+
+                <h2 className="mt-1 font-display text-lg font-bold text-stardust">
+                  {skill.name}
+                </h2>
+
                 <p className="mt-2 text-sm leading-relaxed text-muted">{skill.summary}</p>
               </div>
 
@@ -234,6 +250,7 @@ export const SkillsPage: React.FC = () => {
                     >
                       Edit
                     </button>
+
                     <button
                       type="button"
                       onClick={() => deleteSkill(skill.id)}
@@ -265,6 +282,7 @@ export const SkillsPage: React.FC = () => {
               <h3 className="font-display text-xl font-bold text-stardust">
                 {name ? 'Update Capability Node' : 'Create Capability Node'}
               </h3>
+
               <button
                 type="button"
                 onClick={() => setEditingSkill(null)}
@@ -276,7 +294,10 @@ export const SkillsPage: React.FC = () => {
 
             <div className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-muted">Skill / Domain Name *</label>
+                <label className="block text-xs font-medium text-muted">
+                  Skill / Domain Name *
+                </label>
+
                 <input
                   type="text"
                   required
@@ -290,6 +311,7 @@ export const SkillsPage: React.FC = () => {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-medium text-muted">Category *</label>
+
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as SkillCategory)}
@@ -304,7 +326,10 @@ export const SkillsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-muted">Experience Context Badge</label>
+                  <label className="block text-xs font-medium text-muted">
+                    Experience Context Badge
+                  </label>
+
                   <input
                     type="text"
                     value={contextBadge}
@@ -316,7 +341,10 @@ export const SkillsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-muted">Capability Summary</label>
+                <label className="block text-xs font-medium text-muted">
+                  Capability Summary
+                </label>
+
                 <textarea
                   rows={3}
                   value={summary}
@@ -330,6 +358,7 @@ export const SkillsPage: React.FC = () => {
                 <label className="block text-xs font-medium text-muted">
                   Tools &amp; Ecosystem (comma-separated)
                 </label>
+
                 <input
                   type="text"
                   value={ecosystemInput}
@@ -348,6 +377,7 @@ export const SkillsPage: React.FC = () => {
               >
                 Cancel
               </button>
+
               <button type="submit" className="btn-primary-cosmic text-xs">
                 Save Capability
               </button>
