@@ -1,6 +1,7 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Download, Github, Linkedin, Mail, Sliders, Sparkles } from 'lucide-react';
+import { Download, Github, Linkedin, Mail, Globe, Sliders, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { downloadPortfolioResume } from '../../utils/resumeGenerator';
 import { THEMES } from '../../utils/themes';
@@ -15,12 +16,14 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 font-display text-lg font-bold text-stardust">
               <Sparkles className="h-5 w-5 text-lavender" />
-              <span>NEBULA // {data.profile.name}</span>
+              <span>SAIBA // {data.profile.name}</span>
             </div>
+
             <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-              A Personal Universe Where Technology Meets Creativity. Engineered with React, TypeScript, Three.js, and
-              precision spatial design.
+              A Personal Universe Where Technology Meets Creativity. Exploring Artificial Intelligence,
+              building digital experiences, and creating with purpose.
             </p>
+
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <a
                 href={data.socials.github}
@@ -31,6 +34,7 @@ export const Footer: React.FC = () => {
               >
                 <Github className="h-4 w-4" />
               </a>
+
               <a
                 href={data.socials.linkedin}
                 target="_blank"
@@ -40,6 +44,17 @@ export const Footer: React.FC = () => {
               >
                 <Linkedin className="h-4 w-4" />
               </a>
+
+              <a
+                href="https://x.com/Bebo_SF"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="X"
+                className="rounded-xl border border-borderglow/25 bg-surface/60 p-2.5 text-muted transition hover:border-lavender/60 hover:text-stardust"
+              >
+                <Globe className="h-4 w-4" />
+              </a>
+
               <a
                 href={`mailto:${data.socials.email}`}
                 aria-label="Email"
@@ -47,6 +62,7 @@ export const Footer: React.FC = () => {
               >
                 <Mail className="h-4 w-4" />
               </a>
+
               <button
                 type="button"
                 onClick={() => downloadPortfolioResume(data)}
@@ -60,7 +76,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-lavender">
-              Orbital Sectors
+              Explore
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               <li>
@@ -70,17 +86,17 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/skills" className="hover:text-stardust">
-                  Skills Galaxy
+                  Skills
                 </Link>
               </li>
               <li>
                 <Link to="/projects" className="hover:text-stardust">
-                  Mission Control Projects
+                  Projects
                 </Link>
               </li>
               <li>
                 <Link to="/avatar-studio" className="hover:text-stardust">
-                  Anime Avatar Studio
+                  Avatar Studio
                 </Link>
               </li>
             </ul>
@@ -88,7 +104,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <h3 className="font-mono text-xs font-semibold uppercase tracking-widest text-lavender">
-              Records &amp; Uplink
+              More
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-muted">
               <li>
@@ -98,12 +114,12 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/education" className="hover:text-stardust">
-                  Education &amp; Thesis
+                  Education
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-stardust">
-                  Contact Interface
+                  Contact
                 </Link>
               </li>
               <li>
@@ -117,8 +133,12 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-borderglow/15 pt-6 text-xs text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} {data.profile.name}. NEBULA Personal Universe.</p>
-          <p className="font-mono">ACTIVE THEME: {THEMES[theme].name.toUpperCase()}</p>
+          <p>
+            © {new Date().getFullYear()} {data.profile.name}. SAIBA Portfolio.
+          </p>
+          <p className="font-mono">
+            ACTIVE THEME: {THEMES[theme].name.toUpperCase()}
+          </p>
         </div>
       </div>
     </footer>
