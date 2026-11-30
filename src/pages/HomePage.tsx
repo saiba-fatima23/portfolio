@@ -1,3 +1,4 @@
+
 import React, { Suspense, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -11,7 +12,6 @@ import {
   Linkedin,
   Mail,
   Orbit,
-  ShieldCheck,
   Sparkles,
   Wand2,
 } from 'lucide-react';
@@ -38,12 +38,11 @@ export const HomePage: React.FC = () => {
 
   return (
     <PageShell
-      title="Home — The Universe"
-      description="NEBULA — Exploring Intelligence. Building Beyond Limits. Interactive 3D Developer Portfolio."
+      title="Home — Saiba Fatima"
+      description="SAIBA — AI Engineer & Canva Expert. Exploring Artificial Intelligence, Building Digital Experiences, and Creating Beyond Limits."
     >
       {/* HERO COMMAND DECK */}
       <section className="grid min-h-[calc(100vh-8.5rem)] items-center gap-10 py-6 lg:grid-cols-12 lg:gap-12">
-        {/* Left Column: Headline, Identity, Actions & Social Uplinks */}
         <div className="lg:col-span-7">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
@@ -85,7 +84,7 @@ export const HomePage: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* Primary Call-To-Action Buttons */}
+          {/* Primary Actions */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -111,11 +110,11 @@ export const HomePage: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-xl border border-borderglow/25 bg-space/45 px-4 py-3 text-sm font-medium text-muted transition hover:border-lavender/50 hover:text-stardust"
             >
               <Orbit className="h-4 w-4 text-cosmic" />
-              <span>Explore 3D Planets</span>
+              <span>Explore 3D Universe</span>
             </a>
           </motion.div>
 
-          {/* Social Media Links & Telemetry Badges */}
+          {/* Social Links */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -131,6 +130,7 @@ export const HomePage: React.FC = () => {
               <Github className="h-4 w-4 text-lavender" />
               <span>GitHub</span>
             </a>
+
             <a
               href={data.socials.linkedin}
               target="_blank"
@@ -140,15 +140,17 @@ export const HomePage: React.FC = () => {
               <Linkedin className="h-4 w-4 text-cosmic" />
               <span>LinkedIn</span>
             </a>
+
             <a
-              href={data.socials.huggingface}
+              href="https://x.com/Bebo_SF"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-borderglow/25 bg-surface/55 px-3.5 py-2 text-xs font-medium text-stardust transition hover:border-lavender/60"
             >
               <Globe className="h-4 w-4 text-lavender" />
-              <span>Hugging Face</span>
+              <span>X</span>
             </a>
+
             <a
               href={`mailto:${data.socials.email}`}
               className="inline-flex items-center gap-2 rounded-xl border border-borderglow/25 bg-surface/55 px-3.5 py-2 text-xs font-medium text-stardust transition hover:border-lavender/60"
@@ -158,33 +160,41 @@ export const HomePage: React.FC = () => {
             </a>
           </motion.div>
 
-          {/* Domain Pillars Quick Strip */}
+          {/* Professional Focus Areas */}
           <div className="mt-7 grid grid-cols-3 gap-3">
             <div className="holo-panel rounded-2xl p-3.5">
               <div className="flex items-center gap-2 text-lavender">
                 <Cpu className="h-4 w-4" />
                 <span className="font-mono text-[11px] uppercase">Agentic AI</span>
               </div>
-              <p className="mt-1 text-xs text-muted">Multi-agent graphs, RAG &amp; MCP tool systems</p>
+              <p className="mt-1 text-xs text-muted">
+                Intelligent agents, automation &amp; AI workflows
+              </p>
             </div>
+
             <div className="holo-panel rounded-2xl p-3.5">
               <div className="flex items-center gap-2 text-cosmic">
-                <ShieldCheck className="h-4 w-4" />
-                <span className="font-mono text-[11px] uppercase">Cybersecurity</span>
+                <Globe className="h-4 w-4" />
+                <span className="font-mono text-[11px] uppercase">Generative AI</span>
               </div>
-              <p className="mt-1 text-xs text-muted">Adversarial ML defense &amp; zero-trust architecture</p>
+              <p className="mt-1 text-xs text-muted">
+                Generative models, LLMs &amp; prompt engineering
+              </p>
             </div>
+
             <div className="holo-panel rounded-2xl p-3.5">
               <div className="flex items-center gap-2 text-lavender">
                 <Sparkles className="h-4 w-4" />
-                <span className="font-mono text-[11px] uppercase">Full-Stack 3D</span>
+                <span className="font-mono text-[11px] uppercase">Creative Design</span>
               </div>
-              <p className="mt-1 text-xs text-muted">Distributed APIs &amp; spatial WebGL interfaces</p>
+              <p className="mt-1 text-xs text-muted">
+                Canva, visual storytelling &amp; digital design
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Interactive Holographic Anime Developer Avatar */}
+        {/* Interactive Avatar */}
         <div className="lg:col-span-5">
           <div
             onMouseMove={handleCardMove}
@@ -236,7 +246,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* INTERACTIVE 3D SOLAR-SYSTEM PLANET NAVIGATION */}
+      {/* INTERACTIVE 3D UNIVERSE NAVIGATION */}
       <section id="orbital-navigation" className="mt-12 scroll-mt-24 pt-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -244,15 +254,15 @@ export const HomePage: React.FC = () => {
               Interactive Orbital Navigation
             </span>
             <h2 className="mt-1 font-display text-3xl font-bold text-stardust sm:text-4xl">
-              Navigate the NEBULA Solar System
+              Explore the SAIBA Universe
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">
               Hover over any orbiting planet to inspect its telemetry and description, drag to orbit the camera, or
-              click any world to warp directly to its dedicated page.
+              click any world to navigate to its dedicated page.
             </p>
           </div>
           <div className="font-mono text-xs text-muted">
-            DRAG TO ROTATE • SCROLL TO ZOOM • CLICK PLANET TO ENTER
+            DRAG TO ROTATE • SCROLL TO ZOOM • CLICK PLANET TO EXPLORE
           </div>
         </div>
 
@@ -271,7 +281,7 @@ export const HomePage: React.FC = () => {
             />
           </Suspense>
 
-          {/* Live Orbital Telemetry Readout Bar */}
+          {/* Live Orbital Telemetry */}
           <div className="mt-3 flex flex-col justify-between gap-3 rounded-2xl border border-borderglow/20 bg-space/70 px-4 py-3 sm:flex-row sm:items-center">
             {activePlanet ? (
               <>
@@ -280,7 +290,10 @@ export const HomePage: React.FC = () => {
                     {activePlanet.telemetryCode} // {activePlanet.planetTitle}
                   </span>
                   <p className="text-sm font-medium text-stardust">
-                    {activePlanet.name}: <span className="font-normal text-muted">{activePlanet.shortDescription}</span>
+                    {activePlanet.name}:{' '}
+                    <span className="font-normal text-muted">
+                      {activePlanet.shortDescription}
+                    </span>
                   </p>
                 </div>
                 <button
@@ -288,20 +301,24 @@ export const HomePage: React.FC = () => {
                   onClick={() => navigate(activePlanet.route)}
                   className="btn-primary-cosmic shrink-0 py-2 text-xs"
                 >
-                  <span>Enter {activePlanet.name}</span>
+                  <span>Explore {activePlanet.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </>
             ) : (
               <div className="flex w-full items-center justify-between text-xs text-muted">
-                <span>Hover over an orbiting planet in 3D space or select from the accessible directory below.</span>
-                <span className="hidden font-mono text-lavender sm:inline">6 SECTORS ONLINE</span>
+                <span>
+                  Hover over an orbiting planet in 3D space or select from the accessible directory below.
+                </span>
+                <span className="hidden font-mono text-lavender sm:inline">
+                  6 SECTORS ONLINE
+                </span>
               </div>
             )}
           </div>
         </div>
 
-        {/* Accessible Alternative Navigation Menu (Keyboard & Touch Friendly) */}
+        {/* Accessible Planet Directory */}
         <div
           aria-label="Accessible Planet Sector Directory"
           className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
@@ -330,7 +347,9 @@ export const HomePage: React.FC = () => {
                   <div className="mt-0.5 font-display text-base font-semibold text-stardust">
                     {planet.name}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-muted">{planet.shortDescription}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted">
+                    {planet.shortDescription}
+                  </p>
                 </div>
               </div>
               <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-lavender" />
