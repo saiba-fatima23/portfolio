@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -99,7 +100,9 @@ export const DashboardPage: React.FC = () => {
 
   // New Project quick builder state
   const [projTitle, setProjTitle] = useState('');
-  const [projCategory, setProjCategory] = useState<ProjectCategory>('AI/ML');
+  const [projCategory, setProjCategory] = useState<ProjectCategory>(
+    'AI & Intelligent Systems'
+  );
   const [projDesc, setProjDesc] = useState('');
   const [projProblem, setProjProblem] = useState('');
   const [projSolution, setProjSolution] = useState('');
