@@ -88,13 +88,13 @@ export interface SkillItem {
 }
 
 export type ProjectCategory =
-  | 'AI/ML'
+  | 'AI & Intelligent Systems'
   | 'Web Applications'
   | 'Mobile Applications'
   | 'Other Projects';
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
-  'AI/ML',
+  'AI & Intelligent Systems',
   'Web Applications',
   'Mobile Applications',
   'Other Projects',
@@ -160,7 +160,7 @@ export interface CertificateAsset {
   title: string;
   issuer: string;
   issueDate: string;
-  domain: 'Achievement' | 'Education' | 'Cybersecurity' | 'AI/ML';
+  domain: 'Achievement' | 'Education' | 'AI/ML';
   credentialCode?: string;
   fileDataUrl: string;
   mimeType: string;
