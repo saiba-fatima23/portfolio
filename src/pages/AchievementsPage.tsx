@@ -62,7 +62,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Participated in an AI-focused hackathon.',
-    certificate: '/certificates/NYLP X AI Hackathon .jpeg',
+     certificate: '/certificates/NYLP%20X%20AI%20Hackathon%20.jpeg',
     certificateName: 'NYLP AI Hackathon Certificate',
   },
   {
