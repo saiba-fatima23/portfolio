@@ -177,40 +177,10 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
 
   projects: [
     {
-      id: 'project-sign-a-voice',
-      slug: 'sign-a-voice',
-      title: 'Sign-A-Voice',
-      tagline: 'AI-powered sign language interpretation.',
-      category: 'AI/ML',
-      image: createProjectBannerSvg(
-        'Sign-A-Voice',
-        'AI/ML',
-        '#A78BFA',
-        '#60A5FA',
-        1
-      ),
-      description:
-        'A Pakistan Sign Language interpreter concept that uses a camera-based interface to interpret signs and make communication more accessible through text and speech.',
-      problemStatement:
-        'Communication can be challenging for people who use sign language when interacting with people who do not understand it.',
-      proposedSolution:
-        'An AI-based sign language interpretation system designed to recognize signs and communicate their meaning through text and speech.',
-      technologies: [],
-      features: [
-        'Camera-based sign language interpretation concept',
-        'Text-based interpretation',
-        'Text-to-speech communication',
-      ],
-      githubUrl: '',
-      liveDemoUrl: '',
-      year: 'Not specified',
-      status: 'Research Prototype',
-    },
-    {
       id: 'project-car-racing',
       slug: '2d-car-racing-game',
       title: '2D Car Racing Game',
-      tagline: 'A 2D racing game project.',
+      tagline: 'A fully functional 2D racing game built with Python and Pygame.',
       category: 'Other Projects',
       image: createProjectBannerSvg(
         '2D Car Racing Game',
@@ -220,16 +190,172 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         2
       ),
       description:
-        'A 2D car racing game developed as a software project.',
+        'Engineered a fully functional 2D racing game with 500+ lines of well-structured, modular Python code.',
       problemStatement:
-        'A game development project focused on creating a simple 2D racing experience.',
+        'The project focused on applying programming fundamentals and object-oriented design to build an interactive 2D racing game.',
       proposedSolution:
-        'A 2D racing game with a straightforward gameplay concept.',
-      technologies: [],
-      features: [],
+        'Developed a modular racing game using Python and Pygame, applying object-oriented programming principles to organize the game logic.',
+      technologies: [
+        'Python',
+        'Pygame',
+        'Object-Oriented Programming',
+      ],
+      features: [
+        'Fully functional 2D racing game',
+        'Modular Python code structure',
+        '500+ lines of code',
+        'Object-oriented game development',
+      ],
       githubUrl: '',
       liveDemoUrl: '',
-      year: 'Not specified',
+      year: '2024–2025',
+      status: 'Completed',
+    },
+    {
+      id: 'project-sign-a-voice',
+      slug: 'sign-a-voice',
+      title: 'Sign-A-Voice AI',
+      tagline: 'AI Sign Language Interpreter',
+      category: 'AI & Intelligent Systems',
+      image: createProjectBannerSvg(
+        'Sign-A-Voice AI',
+        'AI & Intelligent Systems',
+        '#A78BFA',
+        '#60A5FA',
+        1
+      ),
+      description:
+        'Developing an AI-powered interpreter that converts sign language gestures into human-like speech and text in real time.',
+      problemStatement:
+        'Communication barriers can arise when people who use sign language interact with individuals who do not understand it.',
+      proposedSolution:
+        'An AI-powered interpretation system designed to recognize sign language gestures and convert them into understandable text and speech.',
+      technologies: [
+        'Python',
+        'AI/ML',
+        'NLP',
+        'Computer Vision',
+        'Speech Synthesis',
+      ],
+      features: [
+        'Real-time sign language gesture interpretation',
+        'Text-based translation',
+        'Human-like speech output',
+      ],
+      githubUrl: '',
+      liveDemoUrl: '',
+      year: '2026',
+      status: 'Research Prototype',
+    },
+    {
+      id: 'project-phishscope',
+      slug: 'phishscope',
+      title: 'PhishScope',
+      tagline: 'AI-Powered Phishing Detection System',
+      category: 'AI & Intelligent Systems',
+      image: createProjectBannerSvg(
+        'PhishScope',
+        'AI & Intelligent Systems',
+        '#F472B6',
+        '#818CF8',
+        3
+      ),
+      description:
+        'Developing an AI-powered phishing detection system that analyzes suspicious emails, messages, URLs, and screenshots to identify potential phishing and scam attempts.',
+      problemStatement:
+        'Phishing attempts use deceptive emails, messages, links, and visual content to trick people into revealing sensitive information or interacting with malicious resources.',
+      proposedSolution:
+        'An AI-powered detection system designed to analyze different types of suspicious digital content and identify potential phishing and scam indicators.',
+      technologies: [
+        'Python',
+        'AI/ML',
+        'NLP',
+        'Phishing Detection',
+      ],
+      features: [
+        'Suspicious email analysis',
+        'Message and text analysis',
+        'URL analysis',
+        'Screenshot-based analysis',
+        'Potential phishing and scam identification',
+      ],
+      githubUrl: '',
+      liveDemoUrl: '',
+      year: '2026',
+      status: 'Research Prototype',
+    },
+    {
+      id: 'project-zerotrust-ai',
+      slug: 'zerotrust-ai',
+      title: 'ZeroTrust AI',
+      tagline: 'AI-Powered Vulnerability Assessment Platform',
+      category: 'AI & Intelligent Systems',
+      image: createProjectBannerSvg(
+        'ZeroTrust AI',
+        'AI & Intelligent Systems',
+        '#38BDF8',
+        '#818CF8',
+        4
+      ),
+      description:
+        'A Flask-based vulnerability assessment application featuring authentication and automated vulnerability scanning.',
+      problemStatement:
+        'Identifying potential security weaknesses requires a structured approach to vulnerability assessment and scanning.',
+      proposedSolution:
+        'A Flask-based platform that combines user authentication with automated vulnerability scanning to support vulnerability assessment.',
+      technologies: [
+        'Python',
+        'AI/ML',
+        'NLP',
+        'Vulnerability Assessment',
+      ],
+      features: [
+        'Flask-based application',
+        'User authentication',
+        'Automated vulnerability scanning',
+        'Vulnerability assessment workflow',
+      ],
+      githubUrl: '',
+      liveDemoUrl: '',
+      year: '2026',
+      status: 'Research Prototype',
+    },
+    {
+      id: 'project-shadowsage-ai',
+      slug: 'shadowsage-ai',
+      title: 'ShadowSage AI',
+      tagline: 'Proactive Threat Detection Platform',
+      category: 'AI & Intelligent Systems',
+      image: createProjectBannerSvg(
+        'ShadowSage AI',
+        'AI & Intelligent Systems',
+        '#A78BFA',
+        '#34D399',
+        5
+      ),
+      description:
+        'A proactive threat detection platform using machine learning and behavioral analysis for phishing and exposure detection.',
+      problemStatement:
+        'Potential digital threats and exposure indicators can be difficult to identify without analyzing suspicious behavior and available signals.',
+      proposedSolution:
+        'A proactive detection platform that applies machine learning and behavioral analysis to help identify phishing activity and exposure risks.',
+      technologies: [
+        'Python',
+        'AI/ML',
+        'FootPrinting',
+        'PyTorch',
+        'Gradio',
+      ],
+      features: [
+        'Proactive threat detection',
+        'Machine learning-based analysis',
+        'Behavioral analysis',
+        'Phishing detection',
+        'Exposure detection',
+      ],
+      githubUrl: '',
+      liveDemoUrl: '',
+      year: '2026',
       status: 'Research Prototype',
     },
   ],
