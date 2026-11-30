@@ -1,3 +1,4 @@
+
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -11,7 +12,6 @@ import {
   Layers,
   Plus,
   Server,
-  Shield,
   Smartphone,
   Trash2,
   Wrench,
@@ -25,7 +25,6 @@ const CATEGORY_ICONS: Record<SkillCategory, React.ComponentType<{ className?: st
   'Artificial Intelligence': Brain,
   'Machine Learning': Cpu,
   'Agentic AI': Bot,
-  Cybersecurity: Shield,
   Programming: Code2,
   'Frontend Development': Globe,
   'Backend Development': Server,
@@ -40,7 +39,6 @@ export const SkillsPage: React.FC = () => {
   const [editMode, setEditMode] = useState(false);
   const [editingSkill, setEditingSkill] = useState<SkillItem | null>(null);
 
-  // Form state for creating/editing a skill
   const [name, setName] = useState('');
   const [category, setCategory] = useState<SkillCategory>('Artificial Intelligence');
   const [contextBadge, setContextBadge] = useState('');
@@ -97,9 +95,8 @@ export const SkillsPage: React.FC = () => {
   return (
     <PageShell
       title="Skills Galaxy"
-      description="Futuristic technology galaxy across AI, Machine Learning, Agentic AI, Cybersecurity, Full-Stack, Mobile, Databases, and DevOps."
+      description="Explore technical capabilities across AI, Machine Learning, Agentic AI, Software Development, Mobile Applications, Databases, and Development Tools."
     >
-      {/* Header & Editable Toggle */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest text-lavender">
@@ -141,7 +138,6 @@ export const SkillsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Category Constellation Filter Pills */}
       <div
         role="tablist"
         aria-label="Filter skills by category"
@@ -187,7 +183,6 @@ export const SkillsPage: React.FC = () => {
         })}
       </div>
 
-      {/* Interactive 3D-Tilt Technology Cards */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredSkills.map((skill, idx) => {
           const Icon = CATEGORY_ICONS[skill.category] || Cpu;
@@ -254,7 +249,6 @@ export const SkillsPage: React.FC = () => {
         })}
       </div>
 
-      {/* Inline Add / Edit Skill Modal */}
       {editingSkill && (
         <div
           role="dialog"
