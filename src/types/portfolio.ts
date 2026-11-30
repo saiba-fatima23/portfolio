@@ -1,14 +1,39 @@
-export type ThemeId = 'cosmic-violet' | 'nebula-blue' | 'cyber-galaxy' | 'aurora-light';
 
-export type HijabStyle = 'none' | 'chiffon-drape' | 'tech-structured' | 'silk-cyber';
-export type MaskStyle = 'none' | 'minimal-stealth' | 'cyber-respirator' | 'holo-visor';
+export type ThemeId =
+  | 'cosmic-violet'
+  | 'nebula-blue'
+  | 'cyber-galaxy'
+  | 'aurora-light';
+
+export type HijabStyle =
+  | 'none'
+  | 'chiffon-drape'
+  | 'tech-structured'
+  | 'silk-cyber';
+
+export type MaskStyle =
+  | 'none'
+  | 'minimal-stealth'
+  | 'cyber-respirator'
+  | 'holo-visor';
+
 export type AvatarOutfit =
   | 'ai-research-blazer'
   | 'cybersec-tactical'
   | 'quantum-lab-coat'
   | 'nebula-commander';
-export type AvatarExpression = 'confident' | 'friendly' | 'analytical' | 'determined';
-export type AvatarPose = 'three-quarter' | 'front-command' | 'holo-gesture' | 'architect-crossed';
+
+export type AvatarExpression =
+  | 'confident'
+  | 'friendly'
+  | 'analytical'
+  | 'determined';
+
+export type AvatarPose =
+  | 'three-quarter'
+  | 'front-command'
+  | 'holo-gesture'
+  | 'architect-crossed';
 
 export interface AvatarConfig {
   mode: 'parametric' | 'cloud-image';
@@ -32,25 +57,25 @@ export type SkillCategory =
   | 'Artificial Intelligence'
   | 'Machine Learning'
   | 'Agentic AI'
-  | 'Cybersecurity'
   | 'Programming'
   | 'Frontend Development'
   | 'Backend Development'
   | 'Mobile Development'
   | 'Databases'
-  | 'Development Tools';
+  | 'Development Tools'
+  | 'Creative Design';
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   'Artificial Intelligence',
   'Machine Learning',
   'Agentic AI',
-  'Cybersecurity',
   'Programming',
   'Frontend Development',
   'Backend Development',
   'Mobile Development',
   'Databases',
   'Development Tools',
+  'Creative Design',
 ];
 
 export interface SkillItem {
@@ -64,14 +89,12 @@ export interface SkillItem {
 
 export type ProjectCategory =
   | 'AI/ML'
-  | 'Cybersecurity'
   | 'Web Applications'
   | 'Mobile Applications'
   | 'Other Projects';
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'AI/ML',
-  'Cybersecurity',
   'Web Applications',
   'Mobile Applications',
   'Other Projects',
@@ -96,7 +119,11 @@ export interface ProjectItem {
   isSamplePlaceholder?: boolean;
 }
 
-export type AchievementType = 'Hackathon' | 'Award' | 'Certificate' | 'Internship';
+export type AchievementType =
+  | 'Hackathon'
+  | 'Award'
+  | 'Certificate'
+  | 'Internship';
 
 export interface AchievementItem {
   id: string;
@@ -110,7 +137,10 @@ export interface AchievementItem {
   certificateId?: string;
 }
 
-export type EducationType = 'University' | 'Workshop' | 'Milestone';
+export type EducationType =
+  | 'University'
+  | 'Workshop'
+  | 'Milestone';
 
 export interface EducationItem {
   id: string;
@@ -166,7 +196,13 @@ export interface PersonalProfile {
 export interface PortfolioData {
   profile: PersonalProfile;
   avatar: AvatarConfig;
-  savedAvatars: Array<{ id: string; label: string; createdAt: string; config: AvatarConfig; previewPng?: string }>;
+  savedAvatars: Array<{
+    id: string;
+    label: string;
+    createdAt: string;
+    config: AvatarConfig;
+    previewPng?: string;
+  }>;
   skills: SkillItem[];
   projects: ProjectItem[];
   achievements: AchievementItem[];
