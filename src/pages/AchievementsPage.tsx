@@ -62,7 +62,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Participated in an AI-focused hackathon.',
-    certificate: '/certificates/NYLP X AI Hackathon.jpeg',
+    certificate: '/certificates/NYLPXAI Hackathon.jpeg',
     certificateName: 'NYLP AI Hackathon Certificate',
   },
   {
@@ -92,7 +92,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Course',
     description:
       'AI training through the National AI Training Programme.',
-    certificate: '/certificates/ACT AI-National Training.jpg',
+    certificate: '/certificates/ACT AI- National Training.jpg',
     certificateName: 'ACT AI SkillBridge Certificate',
   },
 ];
