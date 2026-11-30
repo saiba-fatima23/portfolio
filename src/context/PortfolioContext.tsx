@@ -75,8 +75,40 @@ function containsLegacyPortfolio(data: Partial<PortfolioData>): boolean {
 }
 
 /**
+ * Merges default projects with saved projects.
+ * Existing edits and custom dashboard projects are preserved.
+ */
+function mergeProjects(
+  incomingProjects?: ProjectItem[] | null
+): ProjectItem[] {
+  const savedProjects = Array.isArray(incomingProjects)
+    ? incomingProjects.filter(
+        (project) => project.isSamplePlaceholder !== true
+      )
+    : [];
+
+  const savedProjectsById = new Map(
+    savedProjects.map((project) => [project.id, project])
+  );
+
+  const defaultProjectIds = new Set(
+    DEFAULT_PORTFOLIO_DATA.projects.map((project) => project.id)
+  );
+
+  const defaultProjects = DEFAULT_PORTFOLIO_DATA.projects.map(
+    (project) => savedProjectsById.get(project.id) ?? project
+  );
+
+  const customProjects = savedProjects.filter(
+    (project) => !defaultProjectIds.has(project.id)
+  );
+
+  return [...defaultProjects, ...customProjects];
+}
+
+/**
  * Normalizes incoming data from localStorage or the server.
- * The actual profile name and default social links always belong to Saiba.
+ * Saiba's profile identity and default social links remain protected.
  */
 function normalizePortfolioData(
   incoming?: Partial<PortfolioData> | null
@@ -115,12 +147,7 @@ function normalizePortfolioData(
         )
       : DEFAULT_PORTFOLIO_DATA.skills,
 
-    // Keep all genuine projects, including cybersecurity-related projects.
-    projects: Array.isArray(incoming.projects)
-      ? incoming.projects.filter(
-          (project) => project.isSamplePlaceholder !== true
-        )
-      : DEFAULT_PORTFOLIO_DATA.projects,
+    projects: mergeProjects(incoming.projects),
 
     certificates: Array.isArray(incoming.certificates)
       ? incoming.certificates.filter(
@@ -156,7 +183,6 @@ function loadInitialPortfolio(): PortfolioData {
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
     const normalized = normalizePortfolioData(parsed);
 
-    // Replace old saved sample data with the normalized portfolio.
     localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
 
     return normalized;
