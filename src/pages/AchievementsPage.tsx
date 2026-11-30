@@ -92,7 +92,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Course',
     description:
       'AI training through the National AI Training Programme.',
-    certificate: '/certificates/act-ai-skillbridge.jpg',
+    certificate: '/certificates/ACT AI-National Training.jpg',
     certificateName: 'ACT AI SkillBridge Certificate',
   },
 ];
