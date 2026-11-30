@@ -32,7 +32,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Participated in an international space and technology innovation challenge.',
-    certificate: '/certificates/nasa-space-apps.jpg',
+    certificate: '/certificates/NASA Space Challange 2026.jpeg',
     certificateName: 'NASA Space Apps Certificate',
   },
   {
@@ -42,7 +42,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Participated in an AI-focused hackathon experience.',
-    certificate: '/certificates/hackerrank-orchestrate.jpg',
+    certificate: '/certificates/HackerRank Orchestrate .jpeg',
     certificateName: 'HackerRank Orchestrate Certificate',
   },
   {
@@ -52,7 +52,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Certificate of Participation | Lahore Regional Technical Evaluation.',
-    certificate: '/certificates/alibaba-cloud-ai.jpg',
+    certificate: '/certificates/Alibaba Cloud AI Hackathon.jpeg',
     certificateName: 'Alibaba Cloud AI Hackathon Certificate',
   },
   {
@@ -62,7 +62,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Challenge',
     description:
       'Participated in an AI-focused hackathon.',
-    certificate: '/certificates/nylp-ai-hackathon.jpg',
+    certificate: '/certificates/NYLP X AI Hackathon.jpeg',
     certificateName: 'NYLP AI Hackathon Certificate',
   },
   {
@@ -72,7 +72,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Award',
     description:
       'Recognized as a Top Performer in the Agentic AI programme.',
-    certificate: '/certificates/pakangels-agentic-ai.jpg',
+    certificate: '/certificates/PakAngels Agentic AI .jpeg',
     certificateName: 'Agentic AI Top Performer Certificate',
   },
   {
@@ -82,7 +82,7 @@ const ACHIEVEMENTS: Achievement[] = [
     category: 'Award',
     description:
       'Recognized as a Top Performer in the Generative AI programme.',
-    certificate: '/certificates/pakangels-generative-ai.jpg',
+    certificate: '/certificates/PakAngels Gen AI.jpeg',
     certificateName: 'Generative AI Top Performer Certificate',
   },
   {
