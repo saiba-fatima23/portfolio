@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 1. Cosmic Violet (Default Signature NEBULA Theme)
+     Deep Space: #090B20 -> 9 11 32
+     Nebula Purple: #20113D -> 32 17 61
+     Electric Lavender: #A78BFA -> 167 139 250
+     Cosmic Blue: #60A5FA -> 96 165 250
+     Stardust Silver: #E7E4F4 -> 231 228 244 */
+  :root,
+  [data-theme='cosmic-violet'] {
+    --color-bg-primary: 9 11 32;
+    --color-bg-secondary: 32 17 61;
+    --color-surface: 18 19 48;
+    --color-accent-primary: 167 139 250;
+    --color-accent-secondary: 96 165 250;
+    --color-text-primary: 231 228 244;
+    --color-text-muted: 164 160 196;
+    --color-border: 167 139 250;
+    --color-shadow: 4 5 18;
+    --glass-opacity: 0.62;
+    --grid-opacity: 0.055;
+    color-scheme: dark;
+  }
+
+  /* 2. Nebula Blue */
+  [data-theme='nebula-blue'] {
+    --color-bg-primary: 5 13 31;
+    --color-bg-secondary: 13 34 68;
+    --color-surface: 11 25 52;
+    --color-accent-primary: 56 189 248;
+    --color-accent-secondary: 129 140 248;
+    --color-text-primary: 228 241 255;
+    --color-text-muted: 148 179 214;
+    --color-border: 56 189 248;
+    --color-shadow: 2 8 22;
+    --glass-opacity: 0.64;
+    --grid-opacity: 0.06;
+    color-scheme: dark;
+  }
+
+  /* 3. Cyber Galaxy */
+  [data-theme='cyber-galaxy'] {
+    --color-bg-primary: 8 7 22;
+    --color-bg-secondary: 34 12 56;
+    --color-surface: 20 13 40;
+    --color-accent-primary: 232 121 249;
+    --color-accent-secondary: 45 212 191;
+    --color-text-primary: 245 236 255;
+    --color-text-muted: 182 162 208;
+    --color-border: 232 121 249;
+    --color-shadow: 4 3 15;
+    --glass-opacity: 0.66;
+    --grid-opacity: 0.065;
+    color-scheme: dark;
+  }
+
+  /* 4. Aurora Light */
+  [data-theme='aurora-light'] {
+    --color-bg-primary: 244 246 255;
+    --color-bg-secondary: 226 231 252;
+    --color-surface: 255 255 255;
+    --color-accent-primary: 109 40 217;
+    --color-accent-secondary: 37 99 235;
+    --color-text-primary: 15 23 42;
+    --color-text-muted: 71 85 105;
+    --color-border: 109 40 217;
+    --color-shadow: 100 116 168;
+    --glass-opacity: 0.78;
+    --grid-opacity: 0.06;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    background-color: rgb(var(--color-bg-primary));
+    color: rgb(var(--color-text-primary));
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .holo-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(var(--color-surface), var(--glass-opacity)) 0%,
+      rgba(var(--color-bg-secondary), calc(var(--glass-opacity) * 0.78)) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(var(--color-border), 0.22);
+    box-shadow:
+      0 12px 40px -12px rgba(var(--color-shadow), 0.55),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    transition:
+      border-color 0.28s ease,
+      box-shadow 0.28s ease,
+      transform 0.28s ease;
+  }
+
+  .holo-panel-interactive:hover {
+    border-color: rgba(var(--color-accent-primary), 0.52);
+    box-shadow:
+      0 18px 48px -12px rgba(var(--color-shadow), 0.72),
+      0 0 24px -6px rgba(var(--color-accent-primary), 0.25),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .cosmic-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(var(--color-accent-primary), var(--grid-opacity)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(var(--color-accent-primary), var(--grid-opacity)) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .text-gradient-cosmic {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--color-text-primary)) 10%,
+      rgb(var(--color-accent-primary)) 55%,
+      rgb(var(--color-accent-secondary)) 95%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary-cosmic {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium transition-all duration-200;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-accent-primary)) 0%,
+      rgb(var(--color-accent-secondary)) 100%
+    );
+    color: #ffffff;
+    box-shadow: 0 8px 26px -6px rgba(var(--color-accent-primary), 0.55);
+  }
+
+  .btn-primary-cosmic:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 32px -4px rgba(var(--color-accent-primary), 0.72);
+  }
+
+  .btn-secondary-cosmic {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-medium transition-all duration-200;
+    background: rgba(var(--color-surface), 0.68);
+    border: 1px solid rgba(var(--color-border), 0.32);
+    color: rgb(var(--color-text-primary));
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-secondary-cosmic:hover {
+    border-color: rgba(var(--color-accent-primary), 0.68);
+    background: rgba(var(--color-accent-primary), 0.12);
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-bg-primary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-accent-primary), 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-accent-primary), 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
