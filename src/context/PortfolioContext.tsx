@@ -1,4 +1,13 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+
 import type {
   AchievementItem,
   AvatarConfig,
@@ -9,6 +18,7 @@ import type {
   SkillItem,
   ThemeId,
 } from '../types/portfolio';
+
 import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolio';
 import { THEMES } from '../utils/themes';
 
@@ -28,7 +38,11 @@ interface PortfolioContextValue {
   loginOwner: (passphrase: string) => Promise<{ ok: boolean; message?: string }>;
   logoutOwner: () => void;
   updatePortfolio: (updater: (prev: PortfolioData) => PortfolioData) => Promise<void>;
-  saveAvatarAsProfile: (config: AvatarConfig, label?: string, previewPng?: string) => Promise<void>;
+  saveAvatarAsProfile: (
+    config: AvatarConfig,
+    label?: string,
+    previewPng?: string
+  ) => Promise<void>;
   addCertificate: (cert: CertificateAsset) => Promise<void>;
   deleteCertificate: (id: string) => Promise<void>;
   upsertSkill: (skill: SkillItem) => Promise<void>;
@@ -45,63 +59,172 @@ interface PortfolioContextValue {
 
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
+/**
+ * Detects the old sample portfolio so it cannot overwrite Saiba's real data.
+ */
+function containsLegacyPortfolio(data: Partial<PortfolioData>): boolean {
+  const oldName = data.profile?.name?.toLowerCase() === 'nadia al-mansoor';
+
+  const hasSampleProjects = Array.isArray(data.projects)
+    ? data.projects.some((project) => project.isSamplePlaceholder === true)
+    : false;
+
+  const hasLegacyGithub = data.socials?.github?.includes('nadia-nebula') ?? false;
+
+  return oldName || hasSampleProjects || hasLegacyGithub;
+}
+
+/**
+ * Normalizes incoming data from localStorage or the server.
+ * The actual profile name and default social links always belong to Saiba.
+ */
+function normalizePortfolioData(
+  incoming?: Partial<PortfolioData> | null
+): PortfolioData {
+  if (!incoming || containsLegacyPortfolio(incoming)) {
+    return DEFAULT_PORTFOLIO_DATA;
+  }
+
+  const merged: PortfolioData = {
+    ...DEFAULT_PORTFOLIO_DATA,
+    ...incoming,
+
+    profile: {
+      ...DEFAULT_PORTFOLIO_DATA.profile,
+      ...(incoming.profile || {}),
+      name: 'Saiba Fatima',
+    },
+
+    avatar: {
+      ...DEFAULT_PORTFOLIO_DATA.avatar,
+      ...(incoming.avatar || {}),
+    },
+
+    socials: {
+      ...DEFAULT_PORTFOLIO_DATA.socials,
+      ...(incoming.socials || {}),
+      email: DEFAULT_PORTFOLIO_DATA.socials.email,
+      github: DEFAULT_PORTFOLIO_DATA.socials.github,
+      linkedin: DEFAULT_PORTFOLIO_DATA.socials.linkedin,
+      twitter: DEFAULT_PORTFOLIO_DATA.socials.twitter,
+    },
+
+    skills: Array.isArray(incoming.skills)
+      ? incoming.skills.filter(
+          (skill) => (skill.category as string) !== 'Cybersecurity'
+        )
+      : DEFAULT_PORTFOLIO_DATA.skills,
+
+    projects: Array.isArray(incoming.projects)
+      ? incoming.projects.filter(
+          (project) =>
+            (project.category as string) !== 'Cybersecurity' &&
+            project.isSamplePlaceholder !== true
+        )
+      : DEFAULT_PORTFOLIO_DATA.projects,
+
+    certificates: Array.isArray(incoming.certificates)
+      ? incoming.certificates.filter(
+          (certificate) => certificate.domain !== 'Cybersecurity'
+        )
+      : DEFAULT_PORTFOLIO_DATA.certificates,
+
+    achievements: Array.isArray(incoming.achievements)
+      ? incoming.achievements
+      : DEFAULT_PORTFOLIO_DATA.achievements,
+
+    education: Array.isArray(incoming.education)
+      ? incoming.education
+      : DEFAULT_PORTFOLIO_DATA.education,
+
+    savedAvatars: Array.isArray(incoming.savedAvatars)
+      ? incoming.savedAvatars
+      : DEFAULT_PORTFOLIO_DATA.savedAvatars,
+  };
+
+  return merged;
+}
+
 function loadInitialPortfolio(): PortfolioData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_PORTFOLIO_DATA;
+
+    if (!raw) {
+      return DEFAULT_PORTFOLIO_DATA;
+    }
+
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
-    return {
-      ...DEFAULT_PORTFOLIO_DATA,
-      ...parsed,
-      profile: { ...DEFAULT_PORTFOLIO_DATA.profile, ...(parsed.profile || {}) },
-      avatar: { ...DEFAULT_PORTFOLIO_DATA.avatar, ...(parsed.avatar || {}) },
-      socials: { ...DEFAULT_PORTFOLIO_DATA.socials, ...(parsed.socials || {}) },
-    };
+    const normalized = normalizePortfolioData(parsed);
+
+    // Replace old saved sample data with the normalized portfolio.
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+
+    return normalized;
   } catch {
     return DEFAULT_PORTFOLIO_DATA;
   }
 }
 
-export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const PortfolioProvider: React.FC<{
+  children: React.ReactNode;
+}> = ({ children }) => {
   const [data, setData] = useState<PortfolioData>(loadInitialPortfolio);
+
   const [theme, setThemeState] = useState<ThemeId>(() => {
     const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
-    if (saved && THEMES[saved]) return saved;
+
+    if (saved && THEMES[saved]) {
+      return saved;
+    }
+
     return loadInitialPortfolio().defaultTheme || 'cosmic-violet';
   });
 
   const [reducedMotion, setReducedMotionState] = useState<boolean>(() => {
     const saved = localStorage.getItem(MOTION_STORAGE_KEY);
-    if (saved !== null) return saved === 'true';
-    return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (saved !== null) {
+      return saved === 'true';
+    }
+
+    return (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    );
   });
 
-  const [ownerToken, setOwnerToken] = useState<string | null>(() => sessionStorage.getItem(OWNER_TOKEN_KEY));
+  const [ownerToken, setOwnerToken] = useState<string | null>(() =>
+    sessionStorage.getItem(OWNER_TOKEN_KEY)
+  );
+
   const [lastSavedStatus, setLastSavedStatus] = useState<string>('Synced');
 
-  // Hydrate from server /api/portfolio if owner previously saved server-side state
+  // Load and normalize portfolio data from the server.
   useEffect(() => {
     let active = true;
+
     fetch('/api/portfolio')
-      .then((r) => (r.ok ? r.json() : null))
+      .then((response) => (response.ok ? response.json() : null))
       .then((json) => {
-        if (!active || !json?.ok || !json?.data) return;
-        const merged: PortfolioData = {
-          ...DEFAULT_PORTFOLIO_DATA,
-          ...json.data,
-          profile: { ...DEFAULT_PORTFOLIO_DATA.profile, ...(json.data.profile || {}) },
-          avatar: { ...DEFAULT_PORTFOLIO_DATA.avatar, ...(json.data.avatar || {}) },
-          socials: { ...DEFAULT_PORTFOLIO_DATA.socials, ...(json.data.socials || {}) },
-        };
-        setData(merged);
+        if (!active || !json?.ok || !json?.data) {
+          return;
+        }
+
+        const normalized = normalizePortfolioData(json.data);
+
+        setData(normalized);
+
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(normalized)
+          );
         } catch {
-          // Ignore quota warnings on large base64 assets
+          // Ignore storage quota warnings.
         }
       })
       .catch(() => {
-        // Static build fallback uses localStorage cleanly
+        // Local portfolio remains available if the server is unavailable.
       });
 
     return () => {
@@ -109,13 +232,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
   }, []);
 
-  // Verify existing owner session token on mount
+  // Verify an existing owner session.
   useEffect(() => {
-    if (!ownerToken) return;
+    if (!ownerToken) {
+      return;
+    }
+
     fetch('/api/auth/verify', {
-      headers: { Authorization: `Bearer ${ownerToken}` },
+      headers: {
+        Authorization: `Bearer ${ownerToken}`,
+      },
     })
-      .then((r) => (r.ok ? r.json() : null))
+      .then((response) => (response.ok ? response.json() : null))
       .then((json) => {
         if (json && json.authenticated === false) {
           sessionStorage.removeItem(OWNER_TOKEN_KEY);
@@ -123,17 +251,25 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
       })
       .catch(() => {
-        // Keep local session if static offline preview
+        // Keep the local session for static previews.
       });
   }, [ownerToken]);
 
-  // Apply theme attribute & meta theme-color across entire document
+  // Apply theme to the document.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+
     localStorage.setItem(THEME_STORAGE_KEY, theme);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', THEMES[theme].three.background);
+
+    const metaTheme = document.querySelector(
+      'meta[name="theme-color"]'
+    );
+
+    if (metaTheme && THEMES[theme]) {
+      metaTheme.setAttribute(
+        'content',
+        THEMES[theme].three.background
+      );
     }
   }, [theme]);
 
@@ -141,37 +277,55 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setThemeState(next);
   }, []);
 
-  const setReducedMotion = useCallback((val: boolean) => {
-    setReducedMotionState(val);
-    localStorage.setItem(MOTION_STORAGE_KEY, String(val));
+  const setReducedMotion = useCallback((value: boolean) => {
+    setReducedMotionState(value);
+    localStorage.setItem(MOTION_STORAGE_KEY, String(value));
   }, []);
 
+  // Save normalized portfolio data locally and on the server.
   const persistData = useCallback(
     async (nextData: PortfolioData) => {
+      const normalized = normalizePortfolioData(nextData);
+
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData));
-        setLastSavedStatus(`Saved locally • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(normalized)
+        );
+
+        setLastSavedStatus(
+          `Saved locally • ${new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}`
+        );
       } catch {
         setLastSavedStatus('Saved in session memory (large media)');
       }
 
       if (ownerToken) {
         try {
-          const res = await fetch('/api/portfolio', {
+          const response = await fetch('/api/portfolio', {
             method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
               Authorization: `Bearer ${ownerToken}`,
             },
-            body: JSON.stringify({ data: nextData }),
+            body: JSON.stringify({
+              data: normalized,
+            }),
           });
-          if (res.ok) {
+
+          if (response.ok) {
             setLastSavedStatus(
-              `Synced to server & browser • ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+              `Synced to server & browser • ${new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}`
             );
           }
         } catch {
-          // Graceful browser persistence fallback
+          // Browser persistence remains available.
         }
       }
     },
@@ -181,10 +335,12 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const updatePortfolio = useCallback(
     async (updater: (prev: PortfolioData) => PortfolioData) => {
       let computed!: PortfolioData;
-      setData((prev) => {
-        computed = updater(prev);
+
+      setData((previous) => {
+        computed = normalizePortfolioData(updater(previous));
         return computed;
       });
+
       if (computed) {
         await persistData(computed);
       }
@@ -192,31 +348,51 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     [persistData]
   );
 
-  const loginOwner = useCallback(async (passphrase: string): Promise<{ ok: boolean; message?: string }> => {
-    try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ passphrase }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        return { ok: false, message: json.message || 'Invalid passphrase.' };
-      }
-      sessionStorage.setItem(OWNER_TOKEN_KEY, json.token);
-      setOwnerToken(json.token);
-      return { ok: true };
-    } catch {
-      // Fallback for purely static hosting without Node middleware
-      if (passphrase === 'nebula-commander-2026') {
-        const localTok = 'static-local-owner';
-        sessionStorage.setItem(OWNER_TOKEN_KEY, localTok);
-        setOwnerToken(localTok);
+  const loginOwner = useCallback(
+    async (
+      passphrase: string
+    ): Promise<{ ok: boolean; message?: string }> => {
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ passphrase }),
+        });
+
+        const json = await response.json();
+
+        if (!response.ok || !json.ok) {
+          return {
+            ok: false,
+            message: json.message || 'Invalid passphrase.',
+          };
+        }
+
+        sessionStorage.setItem(OWNER_TOKEN_KEY, json.token);
+        setOwnerToken(json.token);
+
         return { ok: true };
+      } catch {
+        // Fallback for static hosting without Node middleware.
+        if (passphrase === 'nebula-commander-2026') {
+          const localToken = 'static-local-owner';
+
+          sessionStorage.setItem(OWNER_TOKEN_KEY, localToken);
+          setOwnerToken(localToken);
+
+          return { ok: true };
+        }
+
+        return {
+          ok: false,
+          message: 'Invalid passphrase.',
+        };
       }
-      return { ok: false, message: 'Invalid passphrase.' };
-    }
-  }, []);
+    },
+    []
+  );
 
   const logoutOwner = useCallback(() => {
     sessionStorage.removeItem(OWNER_TOKEN_KEY);
@@ -224,19 +400,25 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   const saveAvatarAsProfile = useCallback(
-    async (config: AvatarConfig, label?: string, previewPng?: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
+    async (
+      config: AvatarConfig,
+      label?: string,
+      previewPng?: string
+    ) => {
+      await updatePortfolio((previous) => ({
+        ...previous,
         avatar: config,
         savedAvatars: [
           {
             id: `av-${Date.now()}`,
-            label: label || `Studio Avatar • ${new Date().toLocaleDateString()}`,
+            label:
+              label ||
+              `Studio Avatar • ${new Date().toLocaleDateString()}`,
             createdAt: new Date().toISOString(),
             config,
             previewPng,
           },
-          ...prev.savedAvatars.slice(0, 11),
+          ...previous.savedAvatars.slice(0, 11),
         ],
       }));
     },
@@ -244,10 +426,13 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 
   const addCertificate = useCallback(
-    async (cert: CertificateAsset) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        certificates: [cert, ...prev.certificates],
+    async (certificate: CertificateAsset) => {
+      await updatePortfolio((previous) => ({
+        ...previous,
+        certificates: [
+          certificate,
+          ...previous.certificates,
+        ],
       }));
     },
     [updatePortfolio]
@@ -255,9 +440,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const deleteCertificate = useCallback(
     async (id: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        certificates: prev.certificates.filter((c) => c.id !== id),
+      await updatePortfolio((previous) => ({
+        ...previous,
+        certificates: previous.certificates.filter(
+          (certificate) => certificate.id !== id
+        ),
       }));
     },
     [updatePortfolio]
@@ -265,11 +452,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const upsertSkill = useCallback(
     async (skill: SkillItem) => {
-      await updatePortfolio((prev) => {
-        const exists = prev.skills.some((s) => s.id === skill.id);
+      await updatePortfolio((previous) => {
+        const exists = previous.skills.some(
+          (item) => item.id === skill.id
+        );
+
         return {
-          ...prev,
-          skills: exists ? prev.skills.map((s) => (s.id === skill.id ? skill : s)) : [skill, ...prev.skills],
+          ...previous,
+          skills: exists
+            ? previous.skills.map((item) =>
+                item.id === skill.id ? skill : item
+              )
+            : [skill, ...previous.skills],
         };
       });
     },
@@ -278,9 +472,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const deleteSkill = useCallback(
     async (id: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        skills: prev.skills.filter((s) => s.id !== id),
+      await updatePortfolio((previous) => ({
+        ...previous,
+        skills: previous.skills.filter(
+          (skill) => skill.id !== id
+        ),
       }));
     },
     [updatePortfolio]
@@ -288,11 +484,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const upsertProject = useCallback(
     async (project: ProjectItem) => {
-      await updatePortfolio((prev) => {
-        const exists = prev.projects.some((p) => p.id === project.id);
+      await updatePortfolio((previous) => {
+        const exists = previous.projects.some(
+          (item) => item.id === project.id
+        );
+
         return {
-          ...prev,
-          projects: exists ? prev.projects.map((p) => (p.id === project.id ? project : p)) : [project, ...prev.projects],
+          ...previous,
+          projects: exists
+            ? previous.projects.map((item) =>
+                item.id === project.id ? project : item
+              )
+            : [project, ...previous.projects],
         };
       });
     },
@@ -301,9 +504,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const deleteProject = useCallback(
     async (id: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        projects: prev.projects.filter((p) => p.id !== id),
+      await updatePortfolio((previous) => ({
+        ...previous,
+        projects: previous.projects.filter(
+          (project) => project.id !== id
+        ),
       }));
     },
     [updatePortfolio]
@@ -311,13 +516,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const upsertAchievement = useCallback(
     async (item: AchievementItem) => {
-      await updatePortfolio((prev) => {
-        const exists = prev.achievements.some((a) => a.id === item.id);
+      await updatePortfolio((previous) => {
+        const exists = previous.achievements.some(
+          (achievement) => achievement.id === item.id
+        );
+
         return {
-          ...prev,
+          ...previous,
           achievements: exists
-            ? prev.achievements.map((a) => (a.id === item.id ? item : a))
-            : [item, ...prev.achievements],
+            ? previous.achievements.map((achievement) =>
+                achievement.id === item.id ? item : achievement
+              )
+            : [item, ...previous.achievements],
         };
       });
     },
@@ -326,9 +536,11 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const deleteAchievement = useCallback(
     async (id: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        achievements: prev.achievements.filter((a) => a.id !== id),
+      await updatePortfolio((previous) => ({
+        ...previous,
+        achievements: previous.achievements.filter(
+          (achievement) => achievement.id !== id
+        ),
       }));
     },
     [updatePortfolio]
@@ -336,11 +548,18 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const upsertEducation = useCallback(
     async (item: EducationItem) => {
-      await updatePortfolio((prev) => {
-        const exists = prev.education.some((e) => e.id === item.id);
+      await updatePortfolio((previous) => {
+        const exists = previous.education.some(
+          (education) => education.id === item.id
+        );
+
         return {
-          ...prev,
-          education: exists ? prev.education.map((e) => (e.id === item.id ? item : e)) : [item, ...prev.education],
+          ...previous,
+          education: exists
+            ? previous.education.map((education) =>
+                education.id === item.id ? item : education
+              )
+            : [item, ...previous.education],
         };
       });
     },
@@ -349,18 +568,23 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const deleteEducation = useCallback(
     async (id: string) => {
-      await updatePortfolio((prev) => ({
-        ...prev,
-        education: prev.education.filter((e) => e.id !== id),
+      await updatePortfolio((previous) => ({
+        ...previous,
+        education: previous.education.filter(
+          (education) => education.id !== id
+        ),
       }));
     },
     [updatePortfolio]
   );
 
+  // Restore Saiba's default portfolio.
   const resetToDefaults = useCallback(async () => {
     localStorage.removeItem(STORAGE_KEY);
+
     setData(DEFAULT_PORTFOLIO_DATA);
     setThemeState(DEFAULT_PORTFOLIO_DATA.defaultTheme);
+
     await persistData(DEFAULT_PORTFOLIO_DATA);
   }, [persistData]);
 
@@ -416,13 +640,21 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     ]
   );
 
-  return <PortfolioContext.Provider value={value}>{children}</PortfolioContext.Provider>;
+  return (
+    <PortfolioContext.Provider value={value}>
+      {children}
+    </PortfolioContext.Provider>
+  );
 };
 
 export function usePortfolio(): PortfolioContextValue {
-  const ctx = useContext(PortfolioContext);
-  if (!ctx) {
-    throw new Error('usePortfolio must be used within a PortfolioProvider');
+  const context = useContext(PortfolioContext);
+
+  if (!context) {
+    throw new Error(
+      'usePortfolio must be used within a PortfolioProvider'
+    );
   }
-  return ctx;
+
+  return context;
 }
