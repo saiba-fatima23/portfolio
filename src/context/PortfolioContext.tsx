@@ -60,23 +60,27 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 /**
- * Detects the old sample portfolio so it cannot overwrite Saiba's real data.
+ * Detects the old sample portfolio.
  */
 function containsLegacyPortfolio(data: Partial<PortfolioData>): boolean {
-  const oldName = data.profile?.name?.toLowerCase() === 'nadia al-mansoor';
+  const oldName =
+    data.profile?.name?.toLowerCase() === 'nadia al-mansoor';
 
   const hasSampleProjects = Array.isArray(data.projects)
-    ? data.projects.some((project) => project.isSamplePlaceholder === true)
+    ? data.projects.some(
+        (project) => project.isSamplePlaceholder === true
+      )
     : false;
 
-  const hasLegacyGithub = data.socials?.github?.includes('nadia-nebula') ?? false;
+  const hasLegacyGithub =
+    data.socials?.github?.includes('nadia-nebula') ?? false;
 
   return oldName || hasSampleProjects || hasLegacyGithub;
 }
 
 /**
- * Merges default projects with saved projects.
- * Existing edits and custom dashboard projects are preserved.
+ * Uses the latest default content for original projects.
+ * Preserves saved external links and additional dashboard projects.
  */
 function mergeProjects(
   incomingProjects?: ProjectItem[] | null
@@ -92,11 +96,32 @@ function mergeProjects(
   );
 
   const defaultProjectIds = new Set(
-    DEFAULT_PORTFOLIO_DATA.projects.map((project) => project.id)
+    DEFAULT_PORTFOLIO_DATA.projects.map(
+      (project) => project.id
+    )
   );
 
   const defaultProjects = DEFAULT_PORTFOLIO_DATA.projects.map(
-    (project) => savedProjectsById.get(project.id) ?? project
+    (defaultProject) => {
+      const savedProject = savedProjectsById.get(
+        defaultProject.id
+      );
+
+      if (!savedProject) {
+        return defaultProject;
+      }
+
+      return {
+        ...savedProject,
+        ...defaultProject,
+
+        githubUrl:
+          savedProject.githubUrl || defaultProject.githubUrl,
+
+        liveDemoUrl:
+          savedProject.liveDemoUrl || defaultProject.liveDemoUrl,
+      };
+    }
   );
 
   const customProjects = savedProjects.filter(
@@ -107,8 +132,7 @@ function mergeProjects(
 }
 
 /**
- * Normalizes incoming data from localStorage or the server.
- * Saiba's profile identity and default social links remain protected.
+ * Normalizes data from localStorage and the server.
  */
 function normalizePortfolioData(
   incoming?: Partial<PortfolioData> | null
@@ -172,6 +196,9 @@ function normalizePortfolioData(
   return merged;
 }
 
+/**
+ * Loads the initial portfolio from browser storage.
+ */
 function loadInitialPortfolio(): PortfolioData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -183,7 +210,10 @@ function loadInitialPortfolio(): PortfolioData {
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
     const normalized = normalizePortfolioData(parsed);
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(normalized)
+    );
 
     return normalized;
   } catch {
@@ -194,43 +224,55 @@ function loadInitialPortfolio(): PortfolioData {
 export const PortfolioProvider: React.FC<{
   children: React.ReactNode;
 }> = ({ children }) => {
-  const [data, setData] = useState<PortfolioData>(loadInitialPortfolio);
+  const [data, setData] = useState<PortfolioData>(
+    loadInitialPortfolio
+  );
 
   const [theme, setThemeState] = useState<ThemeId>(() => {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
+    const saved = localStorage.getItem(
+      THEME_STORAGE_KEY
+    ) as ThemeId | null;
 
     if (saved && THEMES[saved]) {
       return saved;
     }
 
-    return loadInitialPortfolio().defaultTheme || 'cosmic-violet';
-  });
-
-  const [reducedMotion, setReducedMotionState] = useState<boolean>(() => {
-    const saved = localStorage.getItem(MOTION_STORAGE_KEY);
-
-    if (saved !== null) {
-      return saved === 'true';
-    }
-
     return (
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      loadInitialPortfolio().defaultTheme || 'cosmic-violet'
     );
   });
 
-  const [ownerToken, setOwnerToken] = useState<string | null>(() =>
-    sessionStorage.getItem(OWNER_TOKEN_KEY)
+  const [reducedMotion, setReducedMotionState] =
+    useState<boolean>(() => {
+      const saved = localStorage.getItem(MOTION_STORAGE_KEY);
+
+      if (saved !== null) {
+        return saved === 'true';
+      }
+
+      return (
+        typeof window !== 'undefined' &&
+        window.matchMedia?.(
+          '(prefers-reduced-motion: reduce)'
+        ).matches
+      );
+    });
+
+  const [ownerToken, setOwnerToken] = useState<string | null>(
+    () => sessionStorage.getItem(OWNER_TOKEN_KEY)
   );
 
-  const [lastSavedStatus, setLastSavedStatus] = useState<string>('Synced');
+  const [lastSavedStatus, setLastSavedStatus] =
+    useState<string>('Synced');
 
   // Load and normalize portfolio data from the server.
   useEffect(() => {
     let active = true;
 
     fetch('/api/portfolio')
-      .then((response) => (response.ok ? response.json() : null))
+      .then((response) =>
+        response.ok ? response.json() : null
+      )
       .then((json) => {
         if (!active || !json?.ok || !json?.data) {
           return;
@@ -250,7 +292,7 @@ export const PortfolioProvider: React.FC<{
         }
       })
       .catch(() => {
-        // Local portfolio remains available if the server is unavailable.
+        // Keep local portfolio if the server is unavailable.
       });
 
     return () => {
@@ -269,7 +311,9 @@ export const PortfolioProvider: React.FC<{
         Authorization: `Bearer ${ownerToken}`,
       },
     })
-      .then((response) => (response.ok ? response.json() : null))
+      .then((response) =>
+        response.ok ? response.json() : null
+      )
       .then((json) => {
         if (json && json.authenticated === false) {
           sessionStorage.removeItem(OWNER_TOKEN_KEY);
@@ -277,13 +321,16 @@ export const PortfolioProvider: React.FC<{
         }
       })
       .catch(() => {
-        // Keep the local session for static previews.
+        // Keep local session for static previews.
       });
   }, [ownerToken]);
 
   // Apply theme to the document.
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute(
+      'data-theme',
+      theme
+    );
 
     localStorage.setItem(THEME_STORAGE_KEY, theme);
 
@@ -305,10 +352,13 @@ export const PortfolioProvider: React.FC<{
 
   const setReducedMotion = useCallback((value: boolean) => {
     setReducedMotionState(value);
-    localStorage.setItem(MOTION_STORAGE_KEY, String(value));
+    localStorage.setItem(
+      MOTION_STORAGE_KEY,
+      String(value)
+    );
   }, []);
 
-  // Save normalized portfolio data locally and on the server.
+  // Save normalized data locally and on the server.
   const persistData = useCallback(
     async (nextData: PortfolioData) => {
       const normalized = normalizePortfolioData(nextData);
@@ -326,7 +376,9 @@ export const PortfolioProvider: React.FC<{
           })}`
         );
       } catch {
-        setLastSavedStatus('Saved in session memory (large media)');
+        setLastSavedStatus(
+          'Saved in session memory (large media)'
+        );
       }
 
       if (ownerToken) {
@@ -359,11 +411,16 @@ export const PortfolioProvider: React.FC<{
   );
 
   const updatePortfolio = useCallback(
-    async (updater: (prev: PortfolioData) => PortfolioData) => {
+    async (
+      updater: (prev: PortfolioData) => PortfolioData
+    ) => {
       let computed!: PortfolioData;
 
       setData((previous) => {
-        computed = normalizePortfolioData(updater(previous));
+        computed = normalizePortfolioData(
+          updater(previous)
+        );
+
         return computed;
       });
 
@@ -396,16 +453,24 @@ export const PortfolioProvider: React.FC<{
           };
         }
 
-        sessionStorage.setItem(OWNER_TOKEN_KEY, json.token);
+        sessionStorage.setItem(
+          OWNER_TOKEN_KEY,
+          json.token
+        );
+
         setOwnerToken(json.token);
 
         return { ok: true };
       } catch {
-        // Fallback for static hosting without Node middleware.
+        // Fallback for static hosting.
         if (passphrase === 'nebula-commander-2026') {
           const localToken = 'static-local-owner';
 
-          sessionStorage.setItem(OWNER_TOKEN_KEY, localToken);
+          sessionStorage.setItem(
+            OWNER_TOKEN_KEY,
+            localToken
+          );
+
           setOwnerToken(localToken);
 
           return { ok: true };
